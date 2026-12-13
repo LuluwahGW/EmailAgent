@@ -1,26 +1,37 @@
 from dotenv import load_dotenv
 from groq import Groq
+import json
 
 load_dotenv()
 
 client = Groq()
 
 
-response = client.chat.completions.create(
+def classify_email(email):
+    user_text = f"From: {email['from']}\nSubject: {email['subject']}\n\n{email['body']}"
+    response = client.chat.completions.create(
     model="openai/gpt-oss-120b",
     messages=[{
         "role": "system",
-        "content": "You are reading email, summarize the main points., and base them on urgency and importance. Provide a summary of the email in 3-5 bullet points."
+        "content": 'Decide if this email is urgent. Reply ONLY with JSON like {"urgent": true, "reason": "one short sentence"}'
 
     }, {
         "role": "user",
-        "content": "From: hr@sas.com Subject: Interview invitation Hi Luluwah, please choose an interview slot before Thursday."
+        "content": user_text
+    }],
 
-
-    }]
+    response_format = {"type": "json_object"}
     )
 
-print("Heres the system message \n"+response.choices[0].message.content)
+    return json.loads(response.choices[0].message.content)
+
+with open("sample_emails.py") as f:
+    emails = json.load(f)
+
+for email in emails:
+    classification = classify_email(email)
+    print(f"Email from {email['from']} classified as urgent: {classification['urgent']}. Reason: {classification['reason']}")
 
 
-print("Heres the user message \n"+response.choices[0].message.content)
+
+
