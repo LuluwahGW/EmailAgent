@@ -25,12 +25,6 @@ def classify_email(email):
 
     return json.loads(response.choices[0].message.content)
 
-with open("sample_emails.py") as f:
-    emails = json.load(f)
-
-for email in emails:
-    classification = classify_email(email)
-    print(f"Email from {email['from']} classified as urgent: {classification['urgent']}. Reason: {classification['reason']}")
 
 
 
