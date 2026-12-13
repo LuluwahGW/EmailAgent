@@ -1,8 +1,9 @@
 import json
 from classifier import classify_email
+from gmail_client import get_service, fetch_emails
 
-with open("sample_emails.py") as f:
-    emails = json.load(f)
+
+emails = fetch_emails(get_service())
 
 for email in emails:
     classification = classify_email(email)
