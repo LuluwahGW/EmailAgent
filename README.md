@@ -38,8 +38,8 @@ flowchart LR
 
 1. Clone and install:
    ```bash
-   git clone https://github.com/LuluwahGW/email-agent.git
-   cd email-agent
+   git clone https://github.com/LuluwahGW/EmailAgent.git
+   cd EmailAgent
    python3 -m venv .venv
    source .venv/bin/activate
    pip install -r requirements.txt
